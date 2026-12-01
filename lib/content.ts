@@ -40,16 +40,6 @@ export const wave = Array.from({ length: 30 }, (_, i) => ({
   d: ((i % 7) * 0.13).toFixed(2),
 }));
 
-export type Story = { name: string; role: string; quote: string; img: string };
-
-export const stories: Story[] = [
-  { name: 'Maya R.', role: 'Architect · Melbourne', quote: 'I met Leila at a dinner in March. We’ve since started a studio together.', img: '/img/avatar-maya.webp' },
-  { name: 'Theo A.', role: 'Founder · London', quote: 'It doesn’t feel like networking. It feels like having a really good memory.', img: '/img/avatar-theo.webp' },
-  { name: 'Priya S.', role: 'Product designer · Sydney', quote: 'The map showed me my padel crew had drifted. Two games later, I had a new job.', img: '/img/avatar-priya.webp' },
-  { name: 'Jules M.', role: 'Chef · Paris', quote: 'The first message it wrote sounded more like me than I do after service.', img: '/img/avatar-jules.webp' },
-  { name: 'Sam K.', role: 'Photographer · Auckland', quote: 'I voice-noted forty people from a festival on the bus home. I still remember every single one.', img: '/img/avatar-sam.webp' },
-];
-
 export const faqs: [string, string][] = [
   ['Do I need to download an app?', 'Day to day, you just chat with Goen on WhatsApp or iMessage, so there’s nothing new to open. The Goen app is where your full contact database and deeper insights live, for when you want the bigger picture.'],
   ['How do I add someone?', 'Send Goen a voice note or text after you meet, the way you’d message a friend. Mention who they are, where you met and anything worth remembering, and Goen organises it for you.'],

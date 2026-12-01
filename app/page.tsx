@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import ScrollEffects from '@/components/ScrollEffects';
 import Faq from '@/components/Faq';
 import Waitlist from '@/components/Waitlist';
-import { buildOrbit, features, shiftWords, shiftHighlightFrom, stories, wave, type Feature } from '@/lib/content';
+import { buildOrbit, features, shiftWords, shiftHighlightFrom, wave, type Feature } from '@/lib/content';
 
 const delay = (ms: number) => ({ ['--d' as string]: `${ms}ms` }) as CSSProperties;
 
@@ -242,48 +242,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* HARDWARE */}
-        <section id="hardware" className="hw">
-          <div className="hw-card" data-reveal="up" style={delay(80)}>
-            <div className="hw-copy">
-              <h2 className="display">A new way to talk to Goen. <em className="accent">Coming soon.</em></h2>
-              <p>We’re building a small device that lets you capture context the moment a conversation ends, without reaching for your phone. Everything still lands in the same network, ready to call on in your chats.</p>
-              <a href="#join" className="btn">Get early access</a>
-            </div>
-            <div className="hw-visual" aria-hidden="true">
-              <div className="hw-glow" />
-              <span className="hw-ring" style={{ inset: '0%' }} />
-              <span className="hw-ring" style={{ inset: '14%' }} />
-              <span className="hw-ring" style={{ inset: '28%' }} />
-              <span className="hw-ping" />
-              <span className="hw-ping" style={{ animationDelay: '1.6s' }} />
-              <div className="hw-device"><span className="hw-light" /></div>
-            </div>
-          </div>
-        </section>
-
-        {/* TESTIMONIALS */}
-        <section id="stories" className="stories">
-          <div className="stories-head">
-            <h2 className="display big-h" data-reveal="up" style={delay(80)}>Testimonials</h2>
-          </div>
-          <div className="stories-body">
-            {[stories.slice(0, 2), stories.slice(2)].map((row, ri) => (
-              <div key={ri} className={`stories-row ${ri === 0 ? 'top' : 'bottom'}`} data-reveal="up" style={delay(ri === 0 ? 120 : 200)}>
-                {row.map((s) => (
-                  <figure key={s.name} className="story">
-                    <blockquote>“{s.quote}”</blockquote>
-                    <figcaption>
-                      <img src={s.img} alt="" width={36} height={36} loading="lazy" />
-                      <div className="story-who"><b>{s.name}</b><span>{s.role}</span></div>
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-            ))}
-          </div>
-        </section>
-
         {/* FAQ */}
         <section id="faq" className="faq">
           <div className="faq-inner">
@@ -321,7 +279,6 @@ export default function Home() {
             <div className="footer-col">
               <span className="kicker">PRODUCT</span>
               <a href="#product">Features</a>
-              <a href="#hardware">Hardware</a>
               <a href="#faq">FAQ</a>
             </div>
             <div className="footer-col">
