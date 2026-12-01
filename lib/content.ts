@@ -47,7 +47,6 @@ export const faqs: [string, string][] = [
   ['How does Goen know what to suggest?', 'From your own notes and what people choose to share with you — where you met, what you talked about, what you want to follow up on. We never scrape anyone’s profile.'],
   ['Who can see my network?', 'Only you. Your database is private, and nothing about your connections is ever shared or sold.'],
   ['Will Goen message people for me?', 'Never on its own. It drafts a message right in your chat; you tweak it and send it yourself, wherever you like.'],
-  ['What’s the hardware?', 'A dedicated device for capturing context with Goen in the moment, as an alternative to messaging. It’s still in development, and people on the waitlist will hear about it first.'],
   ['When can I get in?', 'Invites go out in small groups every week. Core features stay free, forever.'],
 ];
 
