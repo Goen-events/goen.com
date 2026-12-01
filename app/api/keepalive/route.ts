@@ -13,9 +13,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  const { error } = await supabaseServer()
-    .from('signups')
-    .select('email', { count: 'exact', head: true });
+  const { error } = await supabaseServer().rpc('waitlist_ping');
 
   if (error) {
     console.error('[keepalive] Supabase query failed', error);

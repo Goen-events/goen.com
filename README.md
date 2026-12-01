@@ -15,8 +15,8 @@ Set these in `.env.local` locally and in the Vercel project (never commit them):
 
 | Variable | Value |
 | --- | --- |
-| `SUPABASE_URL` | goen-lp project URL |
-| `SUPABASE_SECRET_KEY` | Secret key (`sb_secret_…`), not the publishable key — `signups` has RLS with no policies |
+| `SUPABASE_URL` | goen-network project URL |
+| `SUPABASE_PUBLISHABLE_KEY` | Publishable key (`sb_publishable_…`). `signups` has RLS with no policies; the key can only call the `join_waitlist` and `waitlist_ping` functions |
 | `NEXT_PUBLIC_SITE_URL` | Production URL, used for OG/meta links |
 
 ## Layout
@@ -36,8 +36,8 @@ Set these in `.env.local` locally and in the Vercel project (never commit them):
 
 ## Notes
 
-- **Waitlist** writes to the `signups` table in the Supabase project "goen-lp" (same table
-  the `Goen-events/goen` app uses). Duplicate emails upsert, so re-joining still shows success.
+- **Waitlist** saves to the `signups` table in the Supabase project "goen-network" through the
+  `join_waitlist` function. Duplicate emails upsert, so re-joining still shows success.
 - **Placeholder links** in the footer (About, Careers, socials, Privacy, Terms) point to `#`.
-- **Testimonials and the "1,000+ people" figure** are copy from the design, not real data.
+- **The "1,000+ people" figure** is copy from the design, not real data.
 - Reduced motion turns off reveals, zoom, parallax and card scaling, and shows the shift text fully filled.

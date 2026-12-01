@@ -20,11 +20,12 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Invalid email' }, { status: 400 });
   }
 
-  // Upsert on the unique email so signing up twice still reads as a success,
-  // with the newer name winning and the original created_at kept.
-  const { error } = await supabaseServer()
-    .from('signups')
-    .upsert({ email, name: asString(body.name, 120) }, { onConflict: 'email' });
+  // join_waitlist upserts on the unique email, so signing up twice still reads
+  // as a success, with the newer name winning and the original created_at kept.
+  const { error } = await supabaseServer().rpc('join_waitlist', {
+    p_email: email,
+    p_name: asString(body.name, 120),
+  });
 
   if (error) {
     console.error('[waitlist] could not save signup', error);
